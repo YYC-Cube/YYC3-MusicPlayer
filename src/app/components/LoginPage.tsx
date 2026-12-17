@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { Music, Mail, Lock, Chrome, Apple } from 'lucide-react';
+import { Music, Mail, Lock, Apple } from 'lucide-react';
+import { Chrome } from 'lucide-react-0.487.0';
 
 export default function LoginPage() {
   return (

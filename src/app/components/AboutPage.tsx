@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { Music, Heart, Users, Zap, Twitter, Instagram, Facebook, Github } from 'lucide-react';
+import { Music, Heart, Users, Zap } from 'lucide-react';
+import { Twitter, Instagram, Facebook, Github } from 'lucide-react-0.487.0';
 import { Button } from './ui/button';
 import { Card, CardContent } from './ui/card';
 import { ImageWithFallback } from './figma/ImageWithFallback';
