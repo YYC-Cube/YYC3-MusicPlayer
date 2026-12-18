@@ -1,16 +1,16 @@
 ---
 file: YYC3-全局验收-闭环提示.md
 title: YYC³ 全局验收闭环提示 — 提示词模板与执行口径
-description: YYC³ 闭环验收 — 全局验收提示词模板、13 阶段执行口径与结论分级
+description: YYC³ 闭环验收 — 提示词模板与执行口径
 author: YYC³ Team <admin@0379.email>
 version: v1.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
 tags: [acceptance, prompt, workflow, closure]
-category: acceptance
+category: policy
 language: zh-CN
-audience: developers,qa-engineers,ai-tutors
+audience: developers
 complexity: basic
 ---
 

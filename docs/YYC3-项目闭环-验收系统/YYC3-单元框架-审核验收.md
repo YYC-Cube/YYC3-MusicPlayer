@@ -1,16 +1,16 @@
 ---
 file: YYC3-单元框架-审核验收.md
 title: YYC³ 闭环验收第 5 阶段 — 单元框架审核验收
-description: YYC³ 闭环验收 — 测试框架搭建与配置审核标准
+description: YYC³ 闭环验收 — 测试框架搭建与配置审核
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 测试框架, Vitest, Playwright, CI/CD, 工具链, 闭环]
-category: acceptance
+tags: [acceptance, vitest, playwright, ci-cd]
+category: technical
 language: zh-CN
-audience: developers,devops,qa-engineers
+audience: developers
 complexity: advanced
 ---
 

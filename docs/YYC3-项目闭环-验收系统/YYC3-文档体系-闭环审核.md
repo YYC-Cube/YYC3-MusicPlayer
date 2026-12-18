@@ -7,10 +7,10 @@ version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 文档体系, 闭环审核, 文档质量, 知识管理, 可维护性]
-category: acceptance
+tags: [acceptance, documentation, closure, quality-gate]
+category: policy
 language: zh-CN
-audience: developers,technical-writers,project-managers,qa-engineers
+audience: developers
 complexity: intermediate
 ---
 

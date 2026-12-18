@@ -7,10 +7,10 @@ version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 闭环验证, 全链路, 追溯机制, 质量闭环, 持续改进]
-category: acceptance
+tags: [acceptance, closure, traceability, quality-gate]
+category: policy
 language: zh-CN
-audience: developers,qa-engineers,project-managers,devops
+audience: developers
 complexity: advanced
 ---
 

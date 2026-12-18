@@ -143,19 +143,6 @@
     border: 1px solid rgba(139, 92, 246, 0.2);
   }
 
-  /* Neon glow effects */
-  .neon-glow {
-    box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
-  }
-
-  .neon-glow-pink {
-    box-shadow: 0 0 20px rgba(232, 121, 249, 0.3);
-  }
-
-  .neon-glow-cyan {
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
-  }
-
   /* Custom scrollbar */
   ::-webkit-scrollbar {
     width: 8px;
@@ -169,6 +156,27 @@
     background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
     border-radius: 4px;
   }
+}
+
+/**
+ * Neon glow effects.
+ *
+ * Declared via `@utility` rather than inside `@layer base`: Tailwind CSS v4
+ * only emits variant rules (e.g. `hover:neon-glow`, `focus:neon-glow`) for
+ * custom utilities registered with `@utility`. Classes declared inside
+ * `@layer base` produce no variant rules, which silently disabled all 12
+ * neon-glow hover/focus interactions across the app.
+ */
+@utility neon-glow {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+@utility neon-glow-pink {
+  box-shadow: 0 0 20px rgba(232, 121, 249, 0.3);
+}
+
+@utility neon-glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
 }
 
 /**

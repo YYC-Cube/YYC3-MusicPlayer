@@ -1,4 +1,22 @@
-# 🎯 言语云 Logo 「PWA + Web + 桌面」专属生成方案
+---
+file: yanyu-cloud-logo.md
+title: 言语云 Logo 多端尺寸生成方案
+description: 言语云 Logo 的 PWA、Web 与桌面端多尺寸批量生成方案
+author: YYC³ Team <admin@0379.email>
+version: v1.0.0
+created: 2026-11-01
+updated: 2026-12-18
+status: stable
+tags: [design, logo, asset, generator]
+category: design
+language: zh-CN
+audience: developers
+complexity: basic
+---
+
+# 言语云 Logo 多端尺寸生成方案
+
+---
 
 PNG透明底原图，**直接落地的方案**，「代码批量生成」，完全适配你要的场景，保证所有尺寸清晰可用。
 
@@ -101,3 +119,22 @@ sips -s format icns yanyu-cloud-logo-dist/yanyu_cloud_512x512.png --out yanyu-cl
 ```
 
 ---
+
+---
+
+## 变更历史
+
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.0.0 | 2026-12-18 | 补齐标规 front matter 与标尾，纳入团队标规目录 | YYC³ Team |
+
+---
+
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

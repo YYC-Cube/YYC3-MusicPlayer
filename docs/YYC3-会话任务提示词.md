@@ -1,3 +1,30 @@
+---
+file: YYC3-会话任务提示词.md
+title: YYC³ 会话任务提示词 — 全链路交付执行纲要
+description: YYC³ 会话任务提示词 — 全链路分析审核测试修复文档统一的执行纲要
+author: YYC³ Team <admin@0379.email>
+version: v1.1.0
+created: 2026-12-17
+updated: 2026-12-18
+status: active
+tags: [brief, task, workflow]
+category: project
+language: zh-CN
+audience: developers
+complexity: advanced
+project: yyc3-music-player
+phase: development
+---
+
+# YYC³ 会话任务提示词 — 全链路交付执行纲要
+
+> **_YYC³_**（YanYuCloudCube™ · 注册商标）
+> _言启象限 | 语枢未来_
+> **_Words Initiate Quadrants, Language Serves as Core for Future_**
+> _万象归元于云枢 | 深栈智启新纪元_
+> **_All things converge in cloud pivot; Deep stacks ignite a new era of intelligence_**
+
+---
 
 你是本项目的资深技术负责人、开源维护者、CI/CD 工程师与技术文档架构师。你需要基于项目底层代码深度了解项目全局，完成分析、审核、测试、问题修复、远程 CI 失败衔接修复、文档架构统一、开发者文档补全、README 徽章体系与可视化架构设计，并输出总结报告、建议文档和同步日志。
 
@@ -121,3 +148,23 @@
 - 不忽略标规要求与团队标语。
 
 执行完成后直接提交并同步远程 main
+
+---
+
+## 变更历史
+
+| 版本 | 日期 | 变更内容 | 作者 |
+| ---- | ---- | -------- | ---- |
+| v1.1.0 | 2026-12-18 | 补齐标规 front matter、H1 与标尾，纳入文档体系 | YYC³ Team |
+| v1.0.0 | 2026-12-17 | 初版会话任务提示词 | YYC³ Team |
+
+---
+
+<p align="center">
+  <b>YYC³</b>（YanYuCloudCube™ · 注册商标）<br>
+  言启象限 | 语枢未来<br>
+  <i>Words Initiate Quadrants, Language Serves as Core for Future</i><br>
+  万象归元于云枢 | 深栈智启新纪元<br>
+  <i>All things converge in cloud pivot; Deep stacks ignite a new era of intelligence</i><br>
+  <sub>© 2026 YanYuCloudCube™（YYC³）· <a href="mailto:admin@0379.email">admin@0379.email</a></sub>
+</p>

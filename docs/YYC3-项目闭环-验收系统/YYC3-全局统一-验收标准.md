@@ -1,16 +1,16 @@
 ---
 file: YYC3-全局统一-验收标准.md
 title: YYC³ 闭环验收总纲 — 全局统一验收标准
-description: YYC³ 闭环验收 — 全局统一验收标准与规范体系（总纲文档）
+description: YYC³ 闭环验收 — 全局统一验收标准总纲
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 全局标准, 统一规范, 质量体系, 五高架构, 五标体系]
-category: acceptance
+tags: [acceptance, standard, quality-gate, architecture]
+category: technical
 language: zh-CN
-audience: developers,qa-engineers,project-managers,devops,architects,stakeholders
+audience: stakeholders
 complexity: advanced
 ---
 

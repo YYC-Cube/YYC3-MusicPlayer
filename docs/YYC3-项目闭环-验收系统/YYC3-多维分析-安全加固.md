@@ -7,10 +7,10 @@ version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 安全加固, OWASP, 漏洞扫描, 权限控制, 数据保护, 合规性]
-category: acceptance
+tags: [acceptance, owasp, security, compliance]
+category: policy
 language: zh-CN
-audience: developers,security-engineers,devops,architects,compliance-officers
+audience: developers
 complexity: advanced
 ---
 

@@ -1,16 +1,16 @@
 ---
 file: YYC3-功能逻辑-验收标准.md
 title: YYC³ 闭环验收第 2 阶段 — 功能逻辑验收标准
-description: YYC³ 闭环验收 — 功能完整性与业务逻辑核验标准
+description: YYC³ 闭环验收 — 功能完整性与业务逻辑核验
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 功能逻辑, 业务逻辑, 完整性检测, 性能优化, 闭环]
-category: acceptance
+tags: [acceptance, functional, business-logic, quality-gate]
+category: technical
 language: zh-CN
-audience: developers,qa-engineers,product-managers
+audience: developers
 complexity: advanced
 ---
 

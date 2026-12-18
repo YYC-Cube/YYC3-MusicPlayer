@@ -1,16 +1,16 @@
 ---
 file: YYC3-统一数据平台-架构方案.md
 title: YYC³ 统一数据平台 — 架构方案
-description: YYC³ 闭环验收 — 统一数据平台架构设计与实施方案
+description: YYC³ 闭环验收 — 统一数据平台架构设计
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: draft
-tags: [数据平台, 架构设计, 数据联动, 可观测性]
-category: architecture
+tags: [data-platform, architecture, observability, integration]
+category: design
 language: zh-CN
-audience: architects,data-engineers,devops,platform-engineers
+audience: developers
 complexity: advanced
 ---
 

@@ -1,5 +1,13 @@
 {
-  "description": "Helps users identify and fix errors with clear guidance to resolve issues faster.",
+  "title": "SoundWave · YYC³ 音乐社区",
+  "description": "YYC³ SoundWave 音乐社区 —— 以霓虹玻璃拟态构建的沉浸式音乐播放器界面，支持中英双语、响应式多端适配与无障碍交互。",
+  "language": "zh-CN",
+  "icons": {
+    "icon": "/yyc3-icons/macos/AppIcon.iconset/icon_32x32.png"
+  },
+  "openGraph": {
+    "image": "/yyc3-family.png"
+  },
   "robots": {
     "index": false
   },

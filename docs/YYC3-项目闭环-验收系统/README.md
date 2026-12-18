@@ -1,16 +1,16 @@
 ---
 file: README.md
 title: YYC³ 项目闭环验收系统 — 目录索引与文档架构
-description: YYC³ 闭环验收 — 13 阶段验收标准、专项方案与上线运维的目录索引与文档架构
+description: YYC³ 闭环验收体系目录索引 — 13 阶段标准与专项方案
 author: YYC³ Team <admin@0379.email>
 version: v1.0.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [index, acceptance, architecture, navigation]
+tags: [index, acceptance, navigation, quality-gate]
 category: general
 language: zh-CN
-audience: developers,qa-engineers,devops,managers,stakeholders
+audience: developers
 complexity: basic
 project: yyc3-ai-dev
 phase: production
@@ -118,7 +118,7 @@ YYC3-项目闭环-验收系统/
 
 - [YYC³ 团队通用-标规文档](../YYC3-团队通用-标规文档/README.md) — 强制规范与红线
 - [YYC³ 团队通用-开发指南](../YYC3-团队通用-开发指南/README.md) — 开发者落地指南
-- [YYC³ 开源治理-可视化交互](../YYC3-开源治理-可视化交互/README.md) — 开源级治理文件与可视化总览
+- [YYC³ 开源治理-可视化交互](../../README.md) — 开源级治理文件与可视化总览（仓库根 README）
 
 ---
 

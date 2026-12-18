@@ -1,16 +1,16 @@
 ---
 file: YYC3-上线部署-稳定运维.md
 title: YYC³ 上线部署与稳定运维 — 起始闭环 · 门禁 · 灰度 · 回滚
-description: YYC³ 闭环验收 — 项目起始至部署上线的全链路闭环、上线门禁、灰度回滚与稳定运维体系
+description: YYC³ 闭环验收 — 上线门禁、灰度回滚与稳定运维体系
 author: YYC³ Team <admin@0379.email>
 version: v1.0.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, deployment, operations, release, rollback]
-category: acceptance
+tags: [acceptance, deployment, release, rollback]
+category: technical
 language: zh-CN
-audience: developers,devops,qa-engineers,managers
+audience: developers
 complexity: advanced
 project: yyc3-ai-dev
 phase: production

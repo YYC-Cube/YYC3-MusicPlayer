@@ -1,16 +1,16 @@
 ---
 file: YYC3-数据调取-拓展建议.md
 title: YYC³ 闭环验收第 7 阶段 — 数据调取与拓展建议
-description: YYC³ 闭环验收 — 数据获取策略与API扩展优化建议
+description: YYC³ 闭环验收 — 数据获取策略与 API 扩展建议
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 数据调取, API设计, 缓存策略, 性能优化, 扩展性]
-category: acceptance
+tags: [acceptance, data, api-design, scalability]
+category: project
 language: zh-CN
-audience: developers,backend-engineers,frontend-engineers,architects
+audience: developers
 complexity: advanced
 ---
 

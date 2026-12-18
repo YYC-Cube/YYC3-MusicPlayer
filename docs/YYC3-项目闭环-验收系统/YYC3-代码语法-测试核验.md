@@ -7,10 +7,10 @@ version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 代码语法, 质量检测, TypeScript, ESLint, 闭环]
-category: acceptance
+tags: [acceptance, syntax, quality-gate, typescript]
+category: technical
 language: zh-CN
-audience: developers,qa-engineers,devops
+audience: developers
 complexity: intermediate
 ---
 
@@ -1055,7 +1055,7 @@ A: 对核心业务代码采用严格模式，对工具脚本和测试代码适�
 
 ### B. 相关文档索引
 
-- [YYC3-团队规范-开发标准.md](.../../YYC3-团队通用-标规文档/YYC3-团队规范-开发标准.md)
+- [YYC3-团队通用-开发标准.md](../YYC3-团队通用-标规文档/YYC3-团队通用-开发标准.md)
 - [YYC3-闭环验证-验收标准.md](./YYC3-闭环验证-验收标准.md)
 - [YYC3-全局统一-验收标准.md](./YYC3-全局统一-验收标准.md)
 

@@ -1,16 +1,16 @@
 ---
 file: YYC3-智能验收-AI赋能.md
 title: YYC³ 闭环验收第 11 阶段 — 智能验收与 AI 赋能
-description: YYC³ 闭环验收 — 第十一阶段：智能化验收与AI赋能标准
+description: YYC³ 闭环验收 — 智能验收与 AI 赋能标准
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 智能验收, AI赋能, LLM, 代码审查, 智能测试]
-category: acceptance
+tags: [acceptance, ai, llm, code-review]
+category: technical
 language: zh-CN
-audience: developers,ai-engineers,qa-engineers,architects
+audience: developers
 complexity: advanced
 ---
 

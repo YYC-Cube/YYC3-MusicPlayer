@@ -1,16 +1,16 @@
 ---
 file: YYC3-深度审核-性能优化.md
 title: YYC³ 闭环验收第 10 阶段 — 深度审核与性能优化
-description: YYC³ 闭环验收 — 第十阶段：深度审核与性能优化验收标准
+description: YYC³ 闭环验收 — 深度审核与性能优化验收标准
 author: YYC³ Team <admin@0379.email>
 version: v2.1.0
 created: 2026-11-01
 updated: 2026-11-01
 status: stable
-tags: [acceptance, 深度审核, 性能优化, 性能基准]
-category: acceptance
+tags: [acceptance, audit, performance, optimization]
+category: technical
 language: zh-CN
-audience: developers,architects,stakeholders
+audience: developers
 complexity: advanced
 ---
 
