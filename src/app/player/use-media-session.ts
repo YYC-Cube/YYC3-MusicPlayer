@@ -26,9 +26,12 @@ import { audioEngine } from "./audio-engine"
 import { usePlayerStore, selectCurrentTrack } from "./player-store"
 import { useI18n } from "../i18n/I18nProvider"
 
+/** 构建基址（Pages 子路径 / 开发根路径），保证 artwork 锚定正确 */
+const BASE = import.meta.env.BASE_URL
+
 /** artwork 多尺寸复用六端图标资产 */
 const ARTWORK_SIZES = [96, 192, 256, 384, 512].map((size) => ({
-  src: `/yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png`,
+  src: `${BASE}yyc3-icons/android/mipmap-xxxhdpi/ic_launcher.png`,
   sizes: `${size}x${size}`,
   type: "image/png",
 }))
