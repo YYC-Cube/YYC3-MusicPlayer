@@ -144,6 +144,10 @@ export const zhCN: TranslationMap = {
     recentlySynthwave: "Synthwave 合集",
     recentlyChill: "Chill Beats",
     recentlyElectronic: "Electronic Dreams",
+    trackSevilla: "Sevilla Nights",
+    trackSevillaArtist: "Lepidoptera",
+    trackEpoq: "Epoq Bells",
+    trackEpoqArtist: "Codeskulptor Sessions",
   },
   a11y: {
     albumCover: "专辑封面",

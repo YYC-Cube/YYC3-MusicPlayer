@@ -1,0 +1,128 @@
+# ============================================================
+# YYC³（YanYuCloudCube™ · 注册商标）
+# 言启象限 | 语枢未来 · Words Initiate Quadrants, Language Serves as Core for Future
+# 万象归元于云枢 | 深栈智启新纪元
+# All things converge in cloud pivot; Deep stacks ignite a new era of intelligence
+# ============================================================
+# Copyright (c) 2026 YanYuCloudCube™（YYC³）| admin@0379.email
+# ============================================================
+# 生产发布：构建 → 体积门禁 → SPA 回退 → 部署 GitHub Pages → 线上健康检查
+# ============================================================
+name: Deploy Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build · 生产构建与门禁
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Full quality gates
+        run: pnpm run verify
+
+      - name: Generate SPA fallback (404.html)
+        run: pnpm run make-spa-fallback
+
+      - name: Configure Pages base path
+        run: |
+          # GitHub Pages 项目站点路径为 /<repo-name>/
+          echo "FIGMA_PUBLIC_URL=/YYC3-MusicPlayer" >> "$GITHUB_ENV"
+
+      - name: Rebuild with Pages base
+        run: pnpm run build
+
+      - name: Regenerate SPA fallback for Pages base
+        run: pnpm run make-spa-fallback
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    name: Deploy · 发布与线上验证
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  verify-online:
+    name: Verify · 线上健康检查
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Health probe (首页 / 深链 / 静态资源)
+        run: |
+          sleep 10
+          BASE="https://yyc-cube.github.io/YYC3-MusicPlayer"
+
+          probe() {
+            local path="$1" expect="$2"
+            local code
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 30 "${BASE}${path}")
+            if [ "$code" != "$expect" ]; then
+              echo "[probe] ✗ ${path} 期望 ${expect} 实际 ${code}"
+              exit 1
+            fi
+            echo "[probe] ✓ ${path} → ${code}"
+          }
+
+          # 首页与产物资源
+          probe "/" "200"
+          probe "/404.html" "200"
+          probe "/yyc3-family.png" "200"
+          probe "/yyc3-icons/macos/AppIcon.iconset/icon_32x32.png" "200"
+
+          # SPA 深链（GitHub Pages 未命中路径 → 404.html 内容，HTTP 仍为 404）
+          # 关键断言：响应体应为 SPA 外壳（包含 root 容器），而非 GitHub 默认 404 页
+          DEEPLINK_BODY=$(curl -s -L --max-time 30 "${BASE}/about")
+          if echo "$DEEPLINK_BODY" | grep -q 'id="root"'; then
+            echo "[probe] ✓ 深链 /about 返回 SPA 外壳（SPA fallback 生效）"
+          else
+            echo "[probe] ✗ 深链 /about 未返回 SPA 外壳，SPA fallback 缺失"
+            exit 1
+          fi
+
+          echo "[probe] 线上健康检查全部通过"
+
+      - name: Failure notification context
+        if: failure()
+        run: |
+          echo "::warning title=线上验证失败::部署完成但健康检查未通过。请勿关闭 Pages；按 docs/08 智能演进-生产闭环执行方案 §3.4 回滚预案处置。"

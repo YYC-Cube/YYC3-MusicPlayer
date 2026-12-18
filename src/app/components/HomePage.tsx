@@ -2,16 +2,17 @@
  * file: HomePage.tsx
  * description: 首页 — Hero 横幅、精选专辑与热门歌单
  * author: YYC³ Team
- * version: v1.0.0
+ * version: v1.1.0
  * created: 2026-12-18
- * updated: 2026-12-18
+ * updated: 2026-12-19
  * status: active
  * tags: [component],[home],[ui]
  *
  * brief: 渲染首页主视图，包含 Hero、精选专辑与热门歌单三个区块。
  *
  * details: 全部文案走国际化词条；播放按钮显隐同时响应鼠标悬停与键盘聚焦，
- *          保证键盘用户同样可见；卡片补充 aria-label 与悬停反馈。
+ *          保证键盘用户同样可见；Hero 与专辑卡片的播放按钮接通真实
+ *          播放内核（演示曲目映射）。
  *
  * dependencies: React, react-router-dom, motion, lucide-react
  * exports: HomePage
@@ -27,6 +28,8 @@ import { Card, CardContent } from "./ui/card"
 import { Button } from "./ui/button"
 import { ImageWithFallback } from "./figma/ImageWithFallback"
 import { useI18n } from "../i18n/I18nProvider"
+import { usePlayerStore } from "../player/player-store"
+import { DEMO_TRACKS } from "../player/catalog"
 
 const featuredAlbums = [
   {
@@ -113,6 +116,13 @@ const playlists = [
 export default function HomePage() {
   const { t } = useI18n()
   const [hoveredAlbum, setHoveredAlbum] = useState<number | null>(null)
+  const playTrackNow = usePlayerStore((s) => s.playTrackNow)
+
+  /** 专辑序号 → 演示曲目（演示态映射；v2.0 曲库 API 接入后替换） */
+  const handlePlayAlbum = (albumIndex = 0) => {
+    const trackId = DEMO_TRACKS[albumIndex % DEMO_TRACKS.length]?.id
+    if (trackId) playTrackNow(trackId)
+  }
 
   return (
     <motion.div exit={{ opacity: 0 }} className="min-h-screen pb-24">
@@ -159,7 +169,12 @@ export default function HomePage() {
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ duration: 0.8, delay: 0.6 }}
                 >
-                  <Button className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-xl neon-glow-pink text-lg">
+                  <Button
+                    type="button"
+                    aria-label={t("home.heroCta")}
+                    onClick={() => handlePlayAlbum()}
+                    className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-8 py-3 rounded-xl neon-glow-pink text-lg"
+                  >
                     <Play className="w-5 h-5 mr-2" aria-hidden="true" />
                     {t("home.heroCta")}
                   </Button>
@@ -220,6 +235,7 @@ export default function HomePage() {
                               title: albumTitle,
                               artist: albumArtist,
                             })}
+                            onClick={() => handlePlayAlbum(index)}
                             className={`w-10 h-10 rounded-full bg-gradient-to-r ${album.gradient} text-white shadow-lg neon-glow-pink p-0`}
                           >
                             <Play className="w-4 h-4" aria-hidden="true" />

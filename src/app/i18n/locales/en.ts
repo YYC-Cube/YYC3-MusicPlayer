@@ -147,6 +147,10 @@ export const en: TranslationMap = {
     recentlySynthwave: "Synthwave Collection",
     recentlyChill: "Chill Beats",
     recentlyElectronic: "Electronic Dreams",
+    trackSevilla: "Sevilla Nights",
+    trackSevillaArtist: "Lepidoptera",
+    trackEpoq: "Epoq Bells",
+    trackEpoqArtist: "Codeskulptor Sessions",
   },
   a11y: {
     albumCover: "Album cover",

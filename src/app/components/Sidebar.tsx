@@ -21,6 +21,8 @@ import { motion } from "motion/react"
 import { Link, useLocation } from "react-router-dom"
 import { Home, Heart, ListMusic, Settings, User, Music } from "lucide-react"
 import { useI18n } from "../i18n/I18nProvider"
+import { usePlayerStore } from "../player/player-store"
+import { DEMO_TRACKS } from "../player/catalog"
 
 const navigationItems = [
   { icon: Home, labelKey: "nav.home", path: "/" },
@@ -39,6 +41,13 @@ const recentPlaylistKeys = [
 export default function Sidebar() {
   const location = useLocation()
   const { t } = useI18n()
+  const playTrackNow = usePlayerStore((s) => s.playTrackNow)
+
+  /** 最近播放条目 → 播放（演示映射，按条目序号轮换曲目） */
+  const handlePlayRecent = (itemIndex: number) => {
+    const trackId = DEMO_TRACKS[itemIndex % DEMO_TRACKS.length]?.id
+    if (trackId) playTrackNow(trackId)
+  }
 
   return (
     <motion.div
@@ -108,6 +117,7 @@ export default function Sidebar() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3, delay: 0.5 + index * 0.1 }}
               className="flex w-full items-center gap-3 p-2 rounded-lg hover:bg-purple-500/10 cursor-pointer transition-colors group text-left"
+              onClick={() => handlePlayRecent(index)}
             >
               <span
                 className="w-8 h-8 bg-gradient-to-r from-cyan-500 to-purple-500 rounded-lg flex-shrink-0 group-hover:neon-glow-cyan transition-all duration-300"

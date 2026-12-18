@@ -6,7 +6,7 @@
 # ============================================================
 # Copyright (c) 2026 YanYuCloudCube™（YYC³）| admin@0379.email
 # ============================================================
-# 持续集成：格式校验 · TypeScript 类型检查 · 生产构建 · 产物完整性验证
+# 持续集成：格式校验 · 单元测试 · TypeScript · 生产构建 · 包体积门禁 · 产物完整性 · 依赖审计
 # ============================================================
 name: CI
 
@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Verify · 格式 / 类型 / 构建
+    name: Verify · 格式 / 测试 / 类型 / 构建 / 体积
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -49,6 +49,9 @@ jobs:
       - name: Format check
         run: pnpm run format:check
 
+      - name: Unit tests
+        run: pnpm run test
+
       - name: Type check
         run: pnpm run typecheck
 
@@ -57,12 +60,16 @@ jobs:
         env:
           CI: true
 
+      - name: Bundle size gate (首屏 JS ≤ 200KB gzip)
+        run: pnpm run check-bundle-size
+
       - name: Verify build artifacts
         run: |
           test -f dist/index.html || { echo "[artifact] dist/index.html 缺失"; exit 1; }
           test -f dist/yyc3-family.png || { echo "[artifact] README 顶图缺失"; exit 1; }
           test -f dist/yyc3-dong-music.png || { echo "[artifact] 音乐项目配图缺失"; exit 1; }
           test -d dist/yyc3-icons || { echo "[artifact] yyc3-icons 目录缺失"; exit 1; }
+          test -f dist/404.html || { echo "[artifact] SPA 回退页 404.html 缺失"; exit 1; }
           grep -q '<link rel="icon"' dist/index.html || { echo "[artifact] favicon 未注入"; exit 1; }
           grep -q 'lang="zh-CN"' dist/index.html || { echo "[artifact] 文档语言未设为中文"; exit 1; }
           echo "[artifact] 构建产物校验通过"

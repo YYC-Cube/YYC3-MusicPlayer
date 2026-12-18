@@ -1,25 +1,26 @@
 /**
  * file: MusicPlayerBar.tsx
- * description: 底部播放条 — 曲目信息、播放控制、进度与音量
+ * description: 底部播放条 — 真实播放控制、进度联动与系统媒体集成
  * author: YYC³ Team
- * version: v1.0.0
+ * version: v1.1.0
  * created: 2026-12-18
- * updated: 2026-12-18
+ * updated: 2026-12-19
  * status: active
  * tags: [component],[player],[ui]
  *
- * brief: 渲染常驻底部的播放控制条。
+ * brief: 常驻底部播放控制条，接通真实音频播放内核。
  *
- * details: 进度条数值与时间显示由同一 progress 状态推导，消除原先
- *          「进度条变动但时间恒为 2:34 / 4:12」的矛盾；全部图标按钮
- *          补齐 aria-label 与 aria-pressed，装饰性图标标注 aria-hidden。
+ * details: 播放/上一首/下一首/随机/循环全部绑定 player-store 动作；
+ *          进度与时间经引擎 timeupdate 订阅以 transient update 直改
+ *          DOM 文本，不触发 React 重渲染（三铁律之三）；
+ *          Media Session 挂载于本组件（常驻外壳不因路由重挂载）。
  *
- * dependencies: React, motion, lucide-react
+ * dependencies: React, motion, lucide-react, ../player/*
  * exports: MusicPlayerBar
- * notes: 当前为本地 UI 状态演示，尚未接入 HTMLAudioElement 真实播放链路。
+ * notes: 拖动进度条时以本地 state 优先，松手回写引擎。
  */
 import { motion } from "motion/react"
-import { useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import {
   Play,
   Pause,
@@ -33,11 +34,12 @@ import {
 import { Slider } from "./ui/slider"
 import { ImageWithFallback } from "./figma/ImageWithFallback"
 import { useI18n } from "../i18n/I18nProvider"
-
-/** 曲目总时长（秒）— 演示曲目 */
-const TRACK_DURATION_SECONDS = 252
+import { audioEngine } from "../player/audio-engine"
+import { usePlayerStore, selectCurrentTrack } from "../player/player-store"
+import { useMediaSession } from "../player/use-media-session"
 
 function formatTime(totalSeconds: number): string {
+  if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return "0:00"
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = Math.floor(totalSeconds % 60)
   return `${minutes}:${String(seconds).padStart(2, "0")}`
@@ -45,12 +47,66 @@ function formatTime(totalSeconds: number): string {
 
 export default function MusicPlayerBar() {
   const { t } = useI18n()
-  const [isPlaying, setIsPlaying] = useState(false)
-  const [progress, setProgress] = useState([35])
-  const [volume, setVolume] = useState([70])
+
+  // store 订阅（低频状态：播放态/曲目/设置）
+  const isPlaying = usePlayerStore((s) => s.isPlaying)
+  const currentTrack = usePlayerStore(selectCurrentTrack)
+  const volume = usePlayerStore((s) => s.volume)
+  const order = usePlayerStore((s) => s.order)
+  const repeat = usePlayerStore((s) => s.repeat)
+  const togglePlay = usePlayerStore((s) => s.togglePlay)
+  const next = usePlayerStore((s) => s.next)
+  const previous = usePlayerStore((s) => s.previous)
+  const setVolume = usePlayerStore((s) => s.setVolume)
+  const toggleShuffle = usePlayerStore((s) => s.toggleShuffle)
+  const cycleRepeat = usePlayerStore((s) => s.cycleRepeat)
+
   const [isLiked, setIsLiked] = useState(false)
 
-  const elapsedSeconds = (progress[0] / 100) * TRACK_DURATION_SECONDS
+  // Media Session 挂载于常驻外壳（不因路由切换重挂载）
+  useMediaSession()
+
+  /* 高频进度：transient updates 直改 DOM 文本，绕过 React 渲染 */
+  const elapsedRef = useRef<HTMLSpanElement>(null)
+  const durationRef = useRef<HTMLSpanElement>(null)
+  const [progress, setProgress] = useState([0])
+  const [seeking, setSeeking] = useState(false)
+
+  useEffect(() => {
+    const unsubscribe = audioEngine.on(
+      "timeupdate",
+      (currentTime, duration) => {
+        if (elapsedRef.current) {
+          elapsedRef.current.textContent = formatTime(currentTime)
+        }
+        if (durationRef.current) {
+          durationRef.current.textContent = formatTime(duration)
+        }
+        // 拖动中不回写滑块，避免抖动
+        if (!seeking && duration > 0) {
+          const percent = (currentTime / duration) * 100
+          setProgress([Math.round(percent)])
+        }
+      },
+    )
+    return unsubscribe
+  }, [seeking])
+
+  const handleSeek = useCallback((value: number[]) => {
+    setProgress(value)
+    const duration = audioEngine.duration
+    if (duration > 0) {
+      audioEngine.seek((value[0] / 100) * duration)
+    }
+    setSeeking(false)
+  }, [])
+
+  const trackTitle = currentTrack
+    ? t(currentTrack.titleKey)
+    : t("player.trackTitle")
+  const trackArtist = currentTrack
+    ? t(currentTrack.artistKey)
+    : t("player.trackArtist")
 
   return (
     <motion.div
@@ -69,17 +125,15 @@ export default function MusicPlayerBar() {
             className="relative w-16 h-16 rounded-xl overflow-hidden neon-glow flex-shrink-0"
           >
             <ImageWithFallback
-              src="https://images.unsplash.com/photo-1667346271021-68904db3e8b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGFsYnVtJTIwY292ZXIlMjBuZW9ufGVufDF8fHx8MTc1ODk2NTIwOHww&ixlib=rb-4.1.0&q=80&w=1080"
+              src={currentTrack?.cover ?? ""}
               alt={t("a11y.currentTrackCover")}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
           </motion.div>
           <div className="min-w-0 flex-1">
-            <h4 className="text-white truncate">{t("player.trackTitle")}</h4>
-            <p className="text-gray-400 text-sm truncate">
-              {t("player.trackArtist")}
-            </p>
+            <h4 className="text-white truncate">{trackTitle}</h4>
+            <p className="text-gray-400 text-sm truncate">{trackArtist}</p>
           </div>
           <motion.button
             type="button"
@@ -105,15 +159,22 @@ export default function MusicPlayerBar() {
             <motion.button
               type="button"
               aria-label={t("player.shuffle")}
+              aria-pressed={order === "shuffle"}
+              onClick={toggleShuffle}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="text-gray-400 hover:text-purple-400 transition-colors"
+              className={
+                order === "shuffle"
+                  ? "text-purple-400 transition-colors"
+                  : "text-gray-400 hover:text-purple-400 transition-colors"
+              }
             >
               <Shuffle className="w-5 h-5" aria-hidden="true" />
             </motion.button>
             <motion.button
               type="button"
               aria-label={t("player.previous")}
+              onClick={previous}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               className="text-gray-300 hover:text-white transition-colors"
@@ -124,7 +185,9 @@ export default function MusicPlayerBar() {
               type="button"
               aria-label={isPlaying ? t("player.pause") : t("player.play")}
               aria-pressed={isPlaying}
-              onClick={() => setIsPlaying(!isPlaying)}
+              onClick={togglePlay}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               className="w-12 h-12 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white neon-glow-pink hover:from-purple-700 hover:to-pink-700 transition-all duration-300"
             >
               {isPlaying ? (
@@ -136,6 +199,7 @@ export default function MusicPlayerBar() {
             <motion.button
               type="button"
               aria-label={t("player.next")}
+              onClick={next}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               className="text-gray-300 hover:text-white transition-colors"
@@ -145,35 +209,50 @@ export default function MusicPlayerBar() {
             <motion.button
               type="button"
               aria-label={t("player.repeat")}
+              aria-pressed={repeat !== "off"}
+              onClick={cycleRepeat}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              className="text-gray-400 hover:text-purple-400 transition-colors"
+              className={
+                repeat !== "off"
+                  ? "text-purple-400 transition-colors"
+                  : "text-gray-400 hover:text-purple-400 transition-colors"
+              }
             >
-              <Repeat className="w-5 h-5" aria-hidden="true" />
+              <Repeat
+                className={`w-5 h-5 ${repeat === "one" ? "fill-current" : ""}`}
+                aria-hidden="true"
+              />
             </motion.button>
           </div>
 
           {/* Progress Bar */}
           <div className="flex items-center gap-3 w-full">
             <span
+              ref={elapsedRef}
               className="text-xs text-gray-400 w-10 text-right"
               aria-label={t("player.elapsed")}
             >
-              {formatTime(elapsedSeconds)}
+              0:00
             </span>
             <Slider
               value={progress}
-              onValueChange={setProgress}
+              onValueChange={(value) => {
+                setSeeking(true)
+                setProgress(value)
+              }}
+              onValueCommit={handleSeek}
               max={100}
               step={1}
               aria-label={t("player.progress")}
               className="flex-1"
             />
             <span
+              ref={durationRef}
               className="text-xs text-gray-400 w-10"
               aria-label={t("player.duration")}
             >
-              {formatTime(TRACK_DURATION_SECONDS)}
+              0:00
             </span>
           </div>
         </div>
@@ -182,8 +261,8 @@ export default function MusicPlayerBar() {
         <div className="flex items-center gap-3 flex-1 justify-end">
           <Volume2 className="w-5 h-5 text-gray-400" aria-hidden="true" />
           <Slider
-            value={volume}
-            onValueChange={setVolume}
+            value={[volume]}
+            onValueChange={(value) => setVolume(value[0])}
             max={100}
             step={1}
             aria-label={t("player.volume")}
