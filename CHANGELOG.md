@@ -37,6 +37,57 @@ phase: development
 
 本日志遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 格式与语义化版本规范。
 
+## [1.1.0] - 2026-12-19
+
+「能响」里程碑：真实音频播放内核、测试体系、五道 CI 门禁与 GitHub Pages 生产发布闭环。项目从「UI 原型」升级为「可在线访问、可真实播放、可自动验证发布」的生产应用。
+
+### 新增 (Added)
+
+- **真实播放内核**（`src/app/player/`）：`audio-engine.ts` 模块级 `<audio>` 单例建于 React 之外——播放跨路由存活（铁律一）；`player-store.ts` Zustand 5.1.0 单 store 三 slice（player/queue/settings），`partialize` 持久化仅保留队列/索引/音量/顺序，排除 isPlaying 瞬态（铁律二）；队列 shuffle 用索引映射保序（Feishin 同款）；高频进度经引擎订阅以 transient update 直改 DOM 不触发 React 渲染（铁律三）。
+- **Media Session API 集成**（`use-media-session.ts`）：锁屏/系统媒体控制——元数据（title/artist/album/artwork 多尺寸）+ play/pause/previoustrack/nexttrack/seekto 五个 actionHandler + positionState 实时同步；artwork 以 `import.meta.env.BASE_URL` 锚定。
+- **演示曲目内置**（`public/demos/`，CC0）：3 首 MP3 同源加载零 CORS 风险、离线可用；路径经构建基址锚定，任意入口路径（含 Pages 404 回退壳）下资源可达。
+- **测试体系**（Vitest 4 + RTL 16 + user-event + jest-dom，21 用例全绿）：播放内核 11（切换/回绕/循环/随机/引擎桥接）、双语词条对齐 3（键路径/数量/ICU 参数三重断言，防漂移）、组件行为 7（语言切换持久化、表单拦截、键盘路径、滑块可访问名）；jsdom 媒体元素 mock（注册表模式）+ ResizeObserver 补齐。
+- **路由级代码分割**：AboutPage/LoginPage/RegisterPage/PlaceholderPage 四页 `React.lazy`（28.5KB gzip 按需），首屏同步 JS 从 156.4KB 降至 151.2KB；Suspense 骨架同尺寸防 CLS。
+- **ChunkErrorBoundary**：新版本部署后旧标签页懒加载 chunk 失效时识别 chunk 类错误并一次刷新自愈（sessionStorage 防循环），其余渲染错误展示降级 UI。
+- **包体积门禁**（`scripts/check-bundle-size.mjs`）：首屏 JS ≤ 200KB gzip / CSS ≤ 50KB，超预算 CI 阻断；当前 151.2KB / 16.8KB。
+- **GitHub Pages 生产发布流水线**（`deploy-pages.yml`）：build（verify 全门禁 + `FIGMA_PUBLIC_URL=/YYC3-MusicPlayer` 基址构建 + 404.html SPA 回退 + 基址锚定断言）→ deploy（Pages 发布）→ verify-online（首页/404/品牌图/六端图标/三首演示曲目/深链 SPA 外壳/入口资源基址 八类线上探测，失败输出回滚指引）。
+- **`make-spa-fallback.mjs` 双职责**：生成 `dist/404.html`（Pages 未命中路径渲染 SPA 外壳）+ 改写产物 HTML 根路径资源引用为带基址（修复插件注入标签不被 Vite base 改写的缺口）。
+- **包脚本**：`test` / `test:watch` / `check-bundle-size` / `make-spa-fallback`；`verify` 扩为五道门禁串联。
+
+### 修复 (Fixed)
+
+- **CI verify 作业 404.html 缺失**：产物校验先于 `make-spa-fallback` 执行导致失败；补生成步骤后顺序正确。
+- **部署流水线 Pages 未启用失败**：首次运行时 Pages 站点不存在（Setup Pages 404）；经 API 启用 workflow 源后重跑全绿。
+- **演示音源两轮不可达**：googleapis CDN 在受限网络无响应 → 换 SoundHelix（HTTP 200 但无 CORS 头，`crossOrigin="anonymous"` 模式被浏览器拦截 net::ERR_FAILED）→ 最终内置仓库 `public/demos/` 同源加载（线上实测 HTTP 206 audio/mpeg 真实流）。
+- **Pages 子路径资源 404（基址锚定）**：三条根路径引用在 `/YYC3-MusicPlayer/` 部署下断链——演示音源相对路径按 404 壳文档 URL 解析错位、Media Session artwork 硬编码 `/yyc3-icons/`、`index.html` 手工 `apple-touch-icon`（插件注入的 favicon 会被 Vite 改写 base 而手工标签不会）；全部改用 `import.meta.env.BASE_URL` 或产物改写器锚定。
+- **HomePage CTA 类型错误**：`onClick={handlePlayAlbum}` 默认参签名与事件处理器不兼容；改为箭头包裹显式传参。
+
+### 变更 (Changed)
+
+- **CI verify 作业**：从「格式/类型/构建/产物」扩为「格式/测试/类型/构建/体积/产物」六步（单元测试前置到类型检查前，最短路径失败）。
+- **`package.json`**：version 1.0.0 → 1.1.0；format/format:check 作用域纳入 `src/app/player` 与 `src/test`。
+- **`MusicPlayerBar`**：播放/上一首/下一首/随机/循环全部绑定 store 真实动作；shuffle/repeat 激活态视觉反馈（`aria-pressed` + 高亮）；进度拖动 seek 与时间显示由引擎 timeupdate 驱动。
+
+### 生产环境
+
+- **线上地址**：<https://yyc-cube.github.io/YYC3-MusicPlayer/>
+- **发布方式**：push main 自动触发 deploy-pages（三作业：build → deploy → verify-online），CI 与部署流水线四轮全绿实证。
+- **回滚方式**：`git revert` + 重触发流水线（禁 force push main）；Pages 产物随 commit 锚定可追溯。
+
+### 验证记录
+
+| 门禁 | 结果 |
+| ---- | ---- |
+| `pnpm run verify`（格式/测试/类型/构建/体积） | ✅ 五道全绿 |
+| 单元测试 | ✅ 21/21（3 套件） |
+| CI verify + security 双作业 | ✅ success（多轮） |
+| Deploy Pages build → deploy → verify-online | ✅ success（三作业） |
+| 线上探测（curl 八项） | ✅ 首页/404/图/图标/三曲目 200、深链 SPA 外壳、资源基址 |
+| 浏览器实测（生产） | ✅ 播放按钮↔暂停状态翻转（可信手势）、音频请求 HTTP 206 audio/mpeg、控制台零错误 |
+| 浏览器实测（开发） | ✅ 跨路由 /playlists 播放不中断（Media Session playing）、语言即时切换、表单无刷新 |
+
+> 环境说明：IDE 内嵌 webview 中程序化点击不构成可信用户手势，自动播放策略会拒绝 `audio.play()`（引擎捕获后回写暂停态）——此为环境限制而非缺陷；真实浏览器手势下播放正常（按钮态与 206 流已双验证）。
+
 ## [1.0.0] - 2026-12-18
 
 首个开源化基线版本：完成全链路审核修复、双语音国际化底座接入、文档体系对齐团队标规与开源社区健康文件补全。
@@ -97,6 +148,7 @@ phase: development
 
 | 版本 | 日期 | 变更内容 | 作者 |
 | ---- | ---- | -------- | ---- |
+| v1.1.0 | 2026-12-19 | 「能响」里程碑：真实播放内核 + 测试体系 + 五道门禁 + Pages 生产闭环 | YYC³ Team |
 | v1.0.0 | 2026-12-18 | 首个开源化基线版本：全链路审核修复 + 双语 i18n 底座 + CI + 文档体系 + 社区健康文件 | YYC³ Team |
 
 ---

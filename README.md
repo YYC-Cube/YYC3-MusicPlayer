@@ -10,8 +10,10 @@
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-8A2BE2?style=flat-square&logo=opensourceinitiative&logoColor=white" alt="License"></a>
   <a href="https://github.com/YYC-Cube/YYC3-MusicPlayer/actions/workflows/ci.yml"><img src="https://github.com/YYC-Cube/YYC3-MusicPlayer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/YYC-Cube/YYC3-MusicPlayer/actions/workflows/deploy-pages.yml"><img src="https://github.com/YYC-Cube/YYC3-MusicPlayer/actions/workflows/deploy-pages.yml/badge.svg?branch=main" alt="Deploy Pages"></a>
+  <a href="https://yyc-cube.github.io/YYC3-MusicPlayer/"><img src="https://img.shields.io/badge/live-yyc--cube.github.io-8A2BE2?style=flat-square&logo=githubpages&logoColor=white" alt="Live Site"></a>
   <a href="https://img.shields.io/github/last-commit/YYC-Cube/YYC3-MusicPlayer?style=flat-square&color=8A2BE2" alt="Last Commit"></a>
-  <a href="https://img.shields.io/badge/version-v1.0.0-FF6B6B?style=flat-square" alt="Version"></a>
+  <a href="https://img.shields.io/badge/version-v1.1.0-FF6B6B?style=flat-square" alt="Version"></a>
 </p>
 
 <p align="center">
@@ -39,6 +41,7 @@
 </p>
 
 <p align="center">
+  <a href="https://yyc-cube.github.io/YYC3-MusicPlayer/">在线体验</a> ·
   <a href="#-快速开始">快速开始</a> ·
   <a href="#-可视化架构">可视化架构</a> ·
   <a href="#-徽章体系">徽章体系</a> ·
@@ -316,10 +319,11 @@ pnpm run verify
 | 项 | 状态 |
 | ---- | ---- |
 | 首页 / 关于 / 登录 / 注册 | ✅ 已实现，浏览器实测通过 |
+| **真实音频播放** | ✅ v1.1 已上线：audio 引擎单例 + Zustand + Media Session（线上 206 流实测） |
 | 中英双语切换 | ✅ 已实现，零重渲染丢闪，偏好持久化于 localStorage |
 | 歌单 / 收藏 / 个人主页 / 设置 | 🚧 规划中，当前为统一占位页 |
-| 播放控制 | 🚧 界面与状态完备，尚未接入 `HTMLAudioElement` 真实播放链路 |
-| 单元测试框架 | 🚧 尚未引入，当前门禁为格式 + 类型 + 构建三道 |
+| 单元测试 | ✅ v1.1 Vitest 21 用例全绿（内核/双语对齐/组件） |
+| CI 门禁 | ✅ 五道（格式/测试/类型/构建/体积）+ 产物八断言 + 依赖审计 |
 | 静态托管 SPA fallback | ⚠️ 需在部署侧配置，否则深链 404 |
 | 第三方图片 | ⚠️ 封面图来自 Unsplash 外链，离线环境不可用 |
 
