@@ -10,8 +10,9 @@
  *
  * brief: 提供播放内核的演示曲目集合与默认队列。
  *
- * details: 音频源使用 SoundHelix 公开测试曲目（CC 授权，CORS 允许跨域，
- *          实测 200 可达）；封面复用项目内 Unsplash 图。
+ * details: 音频源为仓库内置演示曲目（public/demos/，CC0/公共领域），
+ *          同源加载零 CORS 风险、离线可用；封面复用 Unsplash 图。
+ *          相对路径经引擎 load() 时基于 location 解析，兼容 Pages 子路径。
  *
  * dependencies: ./queue
  * exports: DEMO_TRACKS, DEFAULT_QUEUE
@@ -25,7 +26,7 @@ export const DEMO_TRACKS: Track[] = [
     id: "neon-dreams",
     titleKey: "player.trackTitle",
     artistKey: "player.trackArtist",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    src: "demos/track-1.mp3",
     cover:
       "https://images.unsplash.com/photo-1667346271021-68904db3e8b4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGFsYnVtJTIwY292ZXIlMjBuZW9ufGVufDF8fHx8MTc1ODk2NTIwOHww&ixlib=rb-4.1.0&q=80&w=1080",
   },
@@ -33,7 +34,7 @@ export const DEMO_TRACKS: Track[] = [
     id: "sevilla",
     titleKey: "content.trackSevilla",
     artistKey: "content.trackSevillaArtist",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+    src: "demos/track-2.mp3",
     cover:
       "https://images.unsplash.com/photo-1653082658341-d18280d0c149?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMG11c2ljJTIwd2F2ZXMlMjBncmFkaWVudHxlbnwxfHx8fDE3NTg5NjUyMDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
   },
@@ -41,7 +42,7 @@ export const DEMO_TRACKS: Track[] = [
     id: "epoq",
     titleKey: "content.trackEpoq",
     artistKey: "content.trackEpoqArtist",
-    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+    src: "demos/track-3.mp3",
     cover:
       "https://images.unsplash.com/photo-1639323250828-8dc3d4386661?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjb25jZXJ0JTIwY3Jvd2QlMjBuZW9uJTIwbGlnaHRzfGVufDF8fHx8MTc1ODk2NTIwOXww&ixlib=rb-4.1.0&q=80&w=1080",
   },
