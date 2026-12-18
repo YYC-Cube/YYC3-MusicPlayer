@@ -63,6 +63,9 @@ jobs:
       - name: Bundle size gate (首屏 JS ≤ 200KB gzip)
         run: pnpm run check-bundle-size
 
+      - name: Generate SPA fallback (404.html)
+        run: pnpm run make-spa-fallback
+
       - name: Verify build artifacts
         run: |
           test -f dist/index.html || { echo "[artifact] dist/index.html 缺失"; exit 1; }
